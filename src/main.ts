@@ -1,4 +1,6 @@
 import "./style.css";
+import { animate, press } from "motion";
+import { bindTilt, grainCss, reducedMotion } from "./studio";
 
 const SID_KEY = "still-here:sid";
 const HEARTBEAT_MS = 15_000;
@@ -119,6 +121,31 @@ document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") void heartbeat();
 });
 
+function mountGrain(opacity: number): void {
+  const css = document.createElement("style");
+  css.textContent = grainCss(opacity);
+  document.head.append(css);
+  const el = document.createElement("div");
+  el.className = "studio-grain";
+  el.setAttribute("aria-hidden", "true");
+  document.body.append(el);
+}
+
+function mountStudio(): void {
+  bindTilt(document.querySelector(".masthead"), 8, 14);
+  mountGrain(0.13);
+  if (reducedMotion()) return;
+  const count = document.querySelector<HTMLElement>(".count");
+  const head = document.querySelector<HTMLElement>(".masthead");
+  if (head) void animate(head, { opacity: [0, 1], transform: ["translateY(-12px)", "translateY(0px)"] }, { duration: 0.7 });
+  if (count) void animate(count, { opacity: [0, 1], transform: ["translateY(18px)", "translateY(0px)"] }, { duration: 0.8, delay: 0.12 });
+  press(".classified button", (el) => {
+    animate(el, { scale: 0.97 }, { duration: 0.1 });
+    return () => animate(el, { scale: 1 }, { duration: 0.2 });
+  });
+}
+
+mountStudio();
 showTicker(FALLBACK);
 void heartbeat();
 setInterval(() => void heartbeat(), HEARTBEAT_MS);
