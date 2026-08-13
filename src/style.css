@@ -1,0 +1,248 @@
+:root {
+  --paper: #c9c3b6;
+  --ink: #14110e;
+  --mute: #5a554c;
+  --rule: #14110e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 27px,
+      color-mix(in srgb, var(--ink) 4%, transparent) 28px
+    ),
+    var(--paper);
+  color: var(--ink);
+  font-family: "EB Garamond", "Times New Roman", serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.masthead {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: baseline;
+  gap: 12px;
+  padding: 18px 22px 10px;
+  border-bottom: 2px solid var(--rule);
+}
+
+.masthead h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.masthead .kicker:last-child {
+  text-align: right;
+}
+
+.ticker {
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+  padding: 8px 0;
+  background: color-mix(in srgb, var(--paper) 88%, var(--ink) 12%);
+}
+
+.track {
+  display: flex;
+  gap: 2.8rem;
+  width: max-content;
+  animation: marquee 90s linear infinite;
+  font-style: italic;
+  font-size: 1.05rem;
+  white-space: nowrap;
+}
+
+.track span::before {
+  content: " · ";
+  font-style: normal;
+  padding-right: 2.8rem;
+}
+
+.track span:first-child::before {
+  content: "";
+  padding: 0;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8vh 16px 6vh;
+  text-align: center;
+}
+
+.now {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.count {
+  margin: 0;
+  font-family: "Anton", Impact, sans-serif;
+  font-size: clamp(7rem, 32vw, 20rem);
+  line-height: 0.82;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+}
+
+.count.is-changing {
+  animation: flap 0.48s ease;
+}
+
+@keyframes flap {
+  0% {
+    transform: translateY(0.08em);
+    opacity: 0.28;
+  }
+  60% {
+    transform: translateY(-0.03em);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.caption {
+  margin: 18px 0 0;
+  max-width: 22rem;
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-style: italic;
+  line-height: 1.35;
+}
+
+.classified {
+  border-top: 2px solid var(--rule);
+  padding: 16px 22px 12px;
+}
+
+.classified form {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.classified label {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mute);
+  margin-bottom: 8px;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px dotted var(--ink);
+  padding-bottom: 6px;
+}
+
+.classified input {
+  flex: 1;
+  border: 0;
+  background: transparent;
+  font: italic 1.15rem "EB Garamond", serif;
+  color: var(--ink);
+  outline: none;
+  min-width: 0;
+}
+
+.classified input::placeholder {
+  color: color-mix(in srgb, var(--ink) 38%, transparent);
+}
+
+.classified button {
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: "EB Garamond", serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.classified button:hover {
+  background: transparent;
+  color: var(--ink);
+}
+
+.note {
+  min-height: 1.2em;
+  margin: 8px 0 0;
+  font-style: italic;
+  color: var(--mute);
+  font-size: 0.95rem;
+}
+
+.webring {
+  text-align: center;
+  padding: 10px 16px 18px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+
+.webring a {
+  color: var(--mute);
+  text-decoration: none;
+}
+
+.webring a:hover {
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .masthead {
+    padding: 14px 14px 8px;
+  }
+  .classified {
+    padding: 14px 14px 8px;
+  }
+  .row {
+    flex-direction: column;
+  }
+  .classified button {
+    align-self: flex-end;
+  }
+}
